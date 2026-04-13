@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Post Assignment - Faculty Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='faculty.css') }}">
+  <style>
+    .upload-form {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+      font-size: 14px;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      transition: all 0.3s;
+    }
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    .submit-btn:hover {
+      background: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="header-left">
+        <div class="logo">P</div>
+        <div class="header-info">
+          <h1>Providence AI</h1>
+          <p>Post Assignment</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <a href="{{ url_for('faculty_dashboard') }}" class="back-btn">← Dashboard</a>
+        <a href="{{ url_for('faculty_logout') }}" class="logout-btn">🚪 Logout</a>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="subjects-section">
+      <h2>📋 Post New Assignment</h2>
+      
+      <form method="POST" enctype="multipart/form-data" class="upload-form">
+        
+        <div class="form-group">
+          <label for="subject">Subject *</label>
+          <select name="subject" id="subject" required>
+            <option value="">Select Subject</option>
+            {% for subject in subjects %}
+              <option value="{{ subject }}">{{ subject }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="title">Assignment Title *</label>
+          <input type="text" name="title" id="title" placeholder="e.g., Assignment 1 - Data Structures" required>
+        </div>
+
+        <div class="form-group">
+          <label for="description">Description</label>
+          <textarea name="description" id="description" placeholder="Brief description of the assignment (optional)"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="deadline">Deadline</label>
+          <input type="date" name="deadline" id="deadline">
+        </div>
+
+        <div class="form-group">
+          <label for="file">Assignment File *</label>
+          <input type="file" name="file" id="file" required accept=".pdf,.doc,.docx,.ppt,.pptx,.txt">
+          <small style="color: var(--text-secondary); font-size: 12px; display: block; margin-top: 5px;">
+            Allowed: PDF, DOC, DOCX, PPT, PPTX, TXT (Max 16MB)
+          </small>
+        </div>
+
+        <button type="submit" class="submit-btn">📋 Post Assignment</button>
+      </form>
+
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="flash-message {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+  </div>
+
+  <script>
+    setTimeout(() => {
+      const flashMessages = document.querySelectorAll('.flash-message');
+      flashMessages.forEach(msg => {
+        msg.style.animation = 'slideOut 0.5s ease forwards';
+        setTimeout(() => msg.remove(), 500);
+      });
+    }, 5000);
+  </script>
+</body>
+</html>

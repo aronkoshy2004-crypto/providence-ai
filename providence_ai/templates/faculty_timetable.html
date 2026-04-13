@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Timetable - Providence AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #0a0e1a;
+            color: #e2e8f0;
+            min-height: 100vh;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 10%, rgba(102,126,234,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 80%, rgba(118,75,162,0.06) 0%, transparent 55%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 32px;
+            background: #141824;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: white;
+            box-shadow: 0 8px 24px rgba(102,126,234,0.3);
+        }
+
+        .header-info h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .header-info p {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        .header-right {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-back {
+            background: rgba(100,116,139,0.1);
+            border: 1px solid rgba(100,116,139,0.3);
+            color: #94a3b8;
+        }
+
+        .btn-logout {
+            background: rgba(239,68,68,0.1);
+            border: 1px solid rgba(239,68,68,0.3);
+            color: #fca5a5;
+        }
+
+        .tabs-container {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            padding: 12px 24px;
+            background: #141824;
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: #e2e8f0;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-color: transparent;
+            color: white;
+        }
+
+        .flash {
+            padding: 14px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .flash.success {
+            background: rgba(16,185,129,0.1);
+            border: 1px solid rgba(16,185,129,0.3);
+            color: #6ee7b7;
+        }
+
+        .flash.error {
+            background: rgba(239,68,68,0.1);
+            border: 1px solid rgba(239,68,68,0.3);
+            color: #fca5a5;
+        }
+
+        .info-box {
+            background: rgba(59,130,246,0.1);
+            border: 1px solid rgba(59,130,246,0.3);
+            border-radius: 12px;
+            padding: 16px 20px;
+            margin-bottom: 24px;
+            color: #93c5fd;
+            font-size: 14px;
+        }
+
+        .info-box strong {
+            color: #60a5fa;
+        }
+
+        .day-selector {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+        .day-btn {
+            padding: 12px 24px;
+            background: #141824;
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+
+        .day-btn.active {
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-color: transparent;
+            color: white;
+        }
+
+        .timetable-section {
+            background: #141824;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+        }
+
+        .day-header {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid rgba(255,255,255,0.08);
+        }
+
+        .period-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 16px;
+        }
+
+        .period-card {
+            background: #1a1f2e;
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .period-card.break-marker {
+            background: rgba(251,191,36,0.05);
+            border-color: rgba(251,191,36,0.2);
+        }
+
+        .period-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .period-label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #94a3b8;
+        }
+
+        .break-badge {
+            background: rgba(251,191,36,0.2);
+            border: 1px solid rgba(251,191,36,0.4);
+            color: #fbbf24;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .lunch-badge {
+            background: rgba(139,92,246,0.2);
+            border: 1px solid rgba(139,92,246,0.4);
+            color: #c4b5fd;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .period-input {
+            width: 100%;
+            padding: 10px 12px;
+            background: #0a0e1a;
+            border: 2px solid rgba(255,255,255,0.08);
+            border-radius: 8px;
+            color: #e2e8f0;
+            font-size: 14px;
+        }
+
+        .quick-fill {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .quick-fill-btn {
+            padding: 6px 12px;
+            background: rgba(100,116,139,0.1);
+            border: 1px solid rgba(100,116,139,0.2);
+            border-radius: 6px;
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .save-timetable-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 14px 32px;
+            border: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="header-left">
+                <div class="logo">P</div>
+                <div class="header-info">
+                    <h1>Manage Timetable</h1>
+                    <p>{{ faculty_name }}</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <a href="{{ url_for('faculty_dashboard') }}" class="btn btn-back">← Dashboard</a>
+                <a href="{{ url_for('faculty_logout') }}" class="btn btn-logout">Logout</a>
+            </div>
+        </div>
+
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <div class="info-box">
+            ℹ️ <strong>Fixed Time Periods:</strong> Period timings are based on the official Providence College timetable (9:00 AM - 4:20 PM). Only add subjects for each period.
+        </div>
+
+        <div class="tabs-container">
+            <a href="{{ url_for('faculty_timetable', semester='5', day=selected_day) }}" 
+               class="tab {{ 'active' if semester == '5' else '' }}">
+                Semester 5
+            </a>
+            <a href="{{ url_for('faculty_timetable', semester='6', day=selected_day) }}" 
+               class="tab {{ 'active' if semester == '6' else '' }}">
+                Semester 6
+            </a>
+        </div>
+
+        <div class="day-selector">
+            {% set days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] %}
+            {% for day in days %}
+                <a href="{{ url_for('faculty_timetable', semester=semester, day=day) }}" 
+                   class="day-btn {{ 'active' if selected_day == day else '' }}">
+                    📅 {{ day }}
+                </a>
+            {% endfor %}
+        </div>
+
+        <form method="POST" action="{{ url_for('faculty_timetable_save') }}">
+            <input type="hidden" name="semester" value="{{ semester }}">
+            <input type="hidden" name="day" value="{{ selected_day }}">
+            
+            <div class="timetable-section">
+                <div class="day-header">📅 {{ selected_day }} Schedule</div>
+                <div class="period-grid">
+                    {% for i in range(8) %}
+                        {% set period = periods[i] %}
+                        <div class="period-card {{ 'break-marker' if period.get('after_break') or period.get('after_lunch') else '' }}">
+                            <div class="period-card-header">
+                                <div class="period-label">
+                                    Period {{ period.number }} ({{ period.start }} - {{ period.end }})
+                                </div>
+                                {% if period.get('after_break') and period.number == 3 %}
+                                    <span class="break-badge">☕ After Break</span>
+                                {% elif period.get('after_lunch') and period.number == 6 %}
+                                    <span class="lunch-badge">🍽️ After Lunch</span>
+                                {% elif period.get('after_break') and period.number == 7 %}
+                                    <span class="break-badge">☕ After Break</span>
+                                {% endif %}
+                            </div>
+                            <input 
+                                type="text" 
+                                name="period_{{ i }}" 
+                                id="period_{{ i }}_input"
+                                class="period-input"
+                                value="{{ timetable_data[i] if i < timetable_data|length else '—' }}"
+                                placeholder="Subject name or Lab or —">
+                            <div class="quick-fill">
+                                <button type="button" class="quick-fill-btn" onclick="fillValue('period_{{ i }}_input', 'Lab')">Lab</button>
+                                <button type="button" class="quick-fill-btn" onclick="fillValue('period_{{ i }}_input', 'Library')">Library</button>
+                                <button type="button" class="quick-fill-btn" onclick="fillValue('period_{{ i }}_input', 'MINOR')">Minor</button>
+                                <button type="button" class="quick-fill-btn" onclick="fillValue('period_{{ i }}_input', '—')">Clear</button>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <button type="submit" class="save-timetable-btn">💾 Save {{ selected_day }} Schedule</button>
+        </form>
+    </div>
+
+    <script>
+        function fillValue(inputId, value) {
+            document.getElementById(inputId).value = value;
+        }
+
+        setTimeout(() => {
+            const flashMessages = document.querySelectorAll('.flash');
+            flashMessages.forEach(msg => {
+                msg.style.opacity = '0';
+                msg.style.transition = 'opacity 0.3s';
+                setTimeout(() => msg.remove(), 300);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

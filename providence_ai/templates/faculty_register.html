@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Providence AI — Faculty Registration</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+
+    :root {
+      --bg-deep:      #06080f;
+      --bg-card:      #0a0c15;
+      --bg-input:     #111827;
+      --border:       rgba(255,255,255,0.08);
+      --border-focus: #667eea;
+      --accent1:      #667eea;
+      --text:         #e2e8f0;
+      --muted:        #64748b;
+      --error:        #ef4444;
+      --success:      #10b981;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg-deep);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px 0;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 10%, rgba(102,126,234,0.13) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 80% 80%, rgba(118,75,162,0.12) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.18;
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 12s ease-in-out infinite alternate;
+    }
+    .orb-1 { width:400px; height:400px; background:#667eea; top:-100px; left:-100px; }
+    .orb-2 { width:300px; height:300px; background:#764ba2; bottom:-80px; right:-80px; animation-delay:-4s; }
+
+    @keyframes drift {
+      from { transform:translate(0,0) scale(1); }
+      to   { transform:translate(30px,20px) scale(1.05); }
+    }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 480px;
+      margin: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 44px 40px 40px;
+      box-shadow:
+        0 0 0 1px rgba(102,126,234,0.06),
+        0 24px 60px rgba(0,0,0,0.5),
+        0 0 80px rgba(102,126,234,0.06);
+      animation: cardIn 0.5s cubic-bezier(0.22,1,0.36,1) both;
+    }
+
+    @keyframes cardIn {
+      from { opacity:0; transform:translateY(24px) scale(0.97); }
+      to   { opacity:1; transform:translateY(0) scale(1); }
+    }
+
+    .logo-wrap { display:flex; align-items:center; gap:14px; margin-bottom:32px; }
+
+    .logo-icon {
+      width:52px; height:52px;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      border-radius:14px;
+      display:flex; align-items:center; justify-content:center;
+      font-family:'Syne',sans-serif;
+      font-size:22px; font-weight:800; color:white;
+      box-shadow:0 8px 24px rgba(102,126,234,0.35);
+      flex-shrink:0;
+    }
+
+    .logo-text .name { font-family:'Syne',sans-serif; font-size:20px; font-weight:700; color:white; }
+    .logo-text .tagline { font-size:12px; color:var(--muted); margin-top:4px; }
+
+    .heading { font-family:'Syne',sans-serif; font-size:26px; font-weight:800; color:white; margin-bottom:6px; }
+    .subheading { font-size:14px; color:var(--muted); margin-bottom:28px; }
+
+    .form-group { margin-bottom:18px; }
+
+    label { display:block; font-size:13px; font-weight:500; color:#94a3b8; margin-bottom:7px; letter-spacing:0.3px; }
+
+    .input-wrap { position:relative; }
+
+    .input-wrap .icon {
+      position:absolute; left:14px; top:50%;
+      transform:translateY(-50%);
+      font-size:16px; pointer-events:none; opacity:0.5;
+    }
+
+    input[type="email"],
+    input[type="password"],
+    input[type="text"] {
+      width:100%; padding:13px 14px 13px 42px;
+      background:var(--bg-input); border:1px solid var(--border);
+      border-radius:12px; color:var(--text); font-size:14px;
+      font-family:'DM Sans',sans-serif; outline:none;
+      transition:border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    input:focus { border-color:var(--border-focus); background:#1a1f2e; box-shadow:0 0 0 3px rgba(102,126,234,0.12); }
+    input::placeholder { color:var(--muted); }
+
+    .pw-toggle {
+      position:absolute; right:14px; top:50%; transform:translateY(-50%);
+      background:none; border:none; color:var(--muted);
+      cursor:pointer; font-size:16px; padding:0;
+    }
+    .pw-toggle:hover { color:var(--text); }
+
+    .flash {
+      padding:11px 14px; border-radius:10px; font-size:13px;
+      margin-bottom:18px; display:flex; align-items:center; gap:8px;
+      animation:fadeIn 0.3s ease;
+    }
+    .flash.error   { background:rgba(239,68,68,0.1);  border:1px solid rgba(239,68,68,0.3);  color:#fca5a5; }
+    .flash.success { background:rgba(16,185,129,0.1); border:1px solid rgba(16,185,129,0.3); color:#6ee7b7; }
+
+    @keyframes fadeIn { from { opacity:0; transform:translateY(-6px); } to { opacity:1; transform:translateY(0); } }
+
+    .btn-submit {
+      width:100%; padding:14px;
+      background:linear-gradient(135deg,#667eea,#764ba2);
+      border:none; border-radius:12px; color:white;
+      font-size:15px; font-family:'Syne',sans-serif;
+      font-weight:600; cursor:pointer; transition:all 0.25s;
+      margin-top:6px; letter-spacing:0.3px;
+      box-shadow:0 4px 20px rgba(102,126,234,0.3);
+    }
+
+    .btn-submit:hover    { transform:translateY(-2px); box-shadow:0 8px 28px rgba(102,126,234,0.45); }
+    .btn-submit:active   { transform:translateY(0); }
+    .btn-submit:disabled { opacity:0.6; cursor:not-allowed; transform:none; }
+
+    .divider { display:flex; align-items:center; gap:12px; margin:22px 0; color:var(--muted); font-size:12px; }
+    .divider::before, .divider::after { content:""; flex:1; height:1px; background:var(--border); }
+
+    .footer-link { text-align:center; font-size:13px; color:var(--muted); }
+    .footer-link a { color:var(--accent1); text-decoration:none; font-weight:500; }
+    .footer-link a:hover { color:#a5b4fc; text-decoration:underline; }
+
+    .note-box {
+      padding: 12px 14px;
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.2);
+      border-radius: 10px;
+      font-size: 12px;
+      color: #6ee7b7;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="card">
+
+    <div class="logo-wrap">
+      <div class="logo-icon">P</div>
+      <div class="logo-text">
+        <div class="name">Providence AI</div>
+        <div class="tagline">Faculty Portal</div>
+      </div>
+    </div>
+
+    <div class="heading">Faculty Registration</div>
+    <div class="subheading">Create your faculty account</div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="flash {{ category }}">
+          {% if category == 'error' %}⚠️{% else %}✅{% endif %}
+          {{ message }}
+        </div>
+      {% endfor %}
+    {% endwith %}
+
+    <div class="note-box">
+      ℹ️ Please use your official full name as registered with the college
+    </div>
+
+    <form method="POST" action="/faculty/register" id="registerForm">
+
+      <div class="form-group">
+        <label for="full_name">Full Name</label>
+        <div class="input-wrap">
+          <span class="icon">👤</span>
+          <input type="text" id="full_name" name="full_name"
+                 placeholder="Dr. / Prof. Your Name"
+                 required
+                 value="{{ request.form.get('full_name', '') }}" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="username">Username</label>
+        <div class="input-wrap">
+          <span class="icon">🆔</span>
+          <input type="text" id="username" name="username"
+                 placeholder="Choose a username"
+                 required autocomplete="off"
+                 value="{{ request.form.get('username', '') }}" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <span class="icon">🔒</span>
+          <input type="password" id="password" name="password"
+                 placeholder="Min. 6 characters"
+                 required autocomplete="new-password" />
+          <button type="button" class="pw-toggle" onclick="togglePw('password',this)" tabindex="-1">👁️</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="confirm_password">Confirm Password</label>
+        <div class="input-wrap">
+          <span class="icon">🔒</span>
+          <input type="password" id="confirm_password" name="confirm_password"
+                 placeholder="Repeat your password"
+                 required autocomplete="new-password" />
+          <button type="button" class="pw-toggle" onclick="togglePw('confirm_password',this)" tabindex="-1">👁️</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="department">Department</label>
+        <div class="input-wrap">
+          <span class="icon">🏛️</span>
+          <input type="text" id="department" name="department"
+                 placeholder="e.g. Computer Science"
+                 value="{{ request.form.get('department', 'Computer Science') }}" />
+        </div>
+      </div>
+
+      <button type="submit" class="btn-submit" id="registerBtn">Register →</button>
+    </form>
+
+    <div class="divider">or</div>
+
+    <div class="footer-link">
+      Already have an account? <a href="/faculty/login">Sign in</a>
+    </div>
+
+  </div>
+
+  <script>
+    function togglePw(id, btn) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === "password" ? "text" : "password";
+      btn.textContent = inp.type === "password" ? "👁️" : "🙈";
+    }
+
+    document.getElementById("registerForm").addEventListener("submit", function() {
+      const btn = document.getElementById("registerBtn");
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Providence AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="chatbotWidget">
+        <!-- LEFT SIDEBAR -->
+        <div class="topbar" id="topbar">
+            <div class="panel">
+                <!-- Logo & Brand -->
+                <div class="brand">
+                    <div class="brand-logo">P</div>
+                    <div class="brand-text">
+                        <div class="title">Providence AI</div>
+                        <div class="subtitle">Welcome, {{ current_user.full_name if current_user.is_authenticated else 'Student' }}!</div>
+                    </div>
+                </div>
+                <!-- Navigation Buttons -->
+                <div id="interactiveArea">
+                    <button class="nav-btn" onclick="handleAction('S6')">S6</button>
+                    <button class="nav-btn" onclick="handleAction('notes')">📚</button>
+                    <button class="nav-btn" onclick="handleAction('timetable')">📅</button>
+                    <button class="nav-btn" onclick="handleAction('assignments')">📝</button>
+                </div>
+                <!-- Bottom Section -->
+                <div class="sidebar-footer">
+                    <a href="/logout" class="footer-btn logout-btn">
+                        <span class="icon">🚪</span>
+                        <span>Logout</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <!-- RIGHT CHAT AREA -->
+        <div class="main-wrapper">
+            <div class="messages" id="chatMessages">
+                <div class="message bot-message">
+                    <div class="message-content">
+                        👋 Hello! I'm Providence AI, your college assistant. How can I help you today?
+                    </div>
+                </div>
+            </div>
+            <div class="inputbar">
+                <input 
+                    type="text" 
+                    id="userInput" 
+                    placeholder="Type your message..."
+                    onkeypress="if(event.key === 'Enter') sendMessage()"
+                />
+                <button onclick="sendMessage()" class="send-btn">
+                    <span>➤</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

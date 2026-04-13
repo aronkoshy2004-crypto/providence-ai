@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Submissions - Providence AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        
+        :root {
+            --bg-deep: #06080f;
+            --bg-card: #0a0c15;
+            --bg-elevated: #1a1d2e;
+            --border: rgba(255,255,255,0.08);
+            --accent1: #667eea;
+            --text: #e2e8f0;
+            --muted: #64748b;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg-deep);
+            color: var(--text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(ellipse 80% 60% at 20% 10%, rgba(102,126,234,0.1) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 32px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .logo-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Syne', sans-serif;
+            font-size: 26px;
+            font-weight: 800;
+            color: white;
+        }
+        
+        .logo-text .title {
+            font-family: 'Syne', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+            color: white;
+        }
+        
+        .logo-text .subtitle {
+            font-size: 13px;
+            color: var(--muted);
+        }
+        
+        .back-btn {
+            padding: 10px 20px;
+            background: rgba(102,126,234,0.1);
+            border: 1px solid rgba(102,126,234,0.3);
+            border-radius: 10px;
+            color: #a5b4fc;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .back-btn:hover {
+            background: rgba(102,126,234,0.15);
+            transform: translateY(-2px);
+        }
+        
+        .page-title {
+            font-family: 'Syne', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+        
+        .page-subtitle {
+            color: var(--muted);
+            margin-bottom: 30px;
+        }
+        
+        .subject-section {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+        
+        .subject-header {
+            font-family: 'Syne', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+            color: #a5b4fc;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .submissions-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .submissions-table th {
+            text-align: left;
+            padding: 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--muted);
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .submissions-table td {
+            padding: 16px 12px;
+            font-size: 14px;
+            border-bottom: 1px solid rgba(255,255,255,0.03);
+        }
+        
+        .submissions-table tr:hover {
+            background: rgba(255,255,255,0.02);
+        }
+        
+        .status-badge {
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .status-ontime {
+            background: rgba(16,185,129,0.1);
+            color: #6ee7b7;
+        }
+        
+        .status-late {
+            background: rgba(245,158,11,0.1);
+            color: #fbbf24;
+        }
+        
+        .download-btn {
+            padding: 6px 12px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: opacity 0.2s;
+        }
+        
+        .download-btn:hover {
+            opacity: 0.85;
+        }
+        
+        .no-submissions {
+            text-align: center;
+            padding: 40px;
+            color: var(--muted);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo-section">
+                <div class="logo-icon">P</div>
+                <div class="logo-text">
+                    <div class="title">Providence AI</div>
+                    <div class="subtitle">Faculty Portal - Submissions</div>
+                </div>
+            </div>
+            <a href="/faculty/dashboard" class="back-btn">← Back to Dashboard</a>
+        </div>
+        
+        <h1 class="page-title">Student Submissions</h1>
+        <p class="page-subtitle">View and download student assignment submissions</p>
+        
+        {% if submissions %}
+            {% for subject, subs in submissions.items() %}
+            <div class="subject-section">
+                <div class="subject-header">{{ subject }}</div>
+                
+                <table class="submissions-table">
+                    <thead>
+                        <tr>
+                            <th>Student Name</th>
+                            <th>Roll Number</th>
+                            <th>Assignment</th>
+                            <th>Submitted At</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for sub in subs %}
+                        <tr>
+                            <td>{{ sub.student_name }}</td>
+                            <td>{{ sub.roll_number }}</td>
+                            <td>{{ sub.assignment_title }}</td>
+                            <td>{{ sub.submitted_at }}</td>
+                            <td>
+                                <span class="status-badge {% if sub.is_late %}status-late{% else %}status-ontime{% endif %}">
+                                    {% if sub.is_late %}⚠️ Late{% else %}✅ On Time{% endif %}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="/download-submission/{{ sub.file_path }}" class="download-btn">
+                                    📥 Download
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="subject-section">
+                <div class="no-submissions">
+                    📭 No submissions yet
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>

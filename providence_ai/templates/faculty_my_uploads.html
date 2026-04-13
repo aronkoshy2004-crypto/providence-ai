@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Uploads - Faculty Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='faculty.css') }}">
+</head>
+<body>
+  <div class="dashboard-container">
+    
+    <!-- Header -->
+    <header class="dashboard-header">
+      <div class="header-left">
+        <div class="logo">P</div>
+        <div class="header-info">
+          <h1>Providence AI</h1>
+          <p>My Uploads</p>
+        </div>
+      </div>
+      <div class="header-right">
+        <a href="{{ url_for('faculty_dashboard') }}" class="back-btn">← Dashboard</a>
+        <a href="{{ url_for('faculty_logout') }}" class="logout-btn">🚪 Logout</a>
+      </div>
+    </header>
+
+    <!-- Notes Section -->
+    <div class="uploads-section">
+      <h2>📚 My Notes ({{ uploads.notes|length }})</h2>
+      
+      {% if uploads.notes %}
+        <div class="uploads-grid">
+          {% for note in uploads.notes %}
+          <div class="upload-card">
+            <div class="upload-icon">📄</div>
+            <div class="upload-info">
+              <h4>{{ note.filename }}</h4>
+              <p class="upload-meta">
+                <span class="meta-item">📘 {{ note.subject }}</span>
+                <span class="meta-item">📖 {{ note.module }}</span>
+              </p>
+            </div>
+            <div class="upload-actions">
+              <form method="POST" action="{{ url_for('delete_note') }}" style="display: inline;" onsubmit="return confirm('⚠️ Are you sure you want to delete {{ note.filename }}?');">
+                <input type="hidden" name="subject" value="{{ note.subject }}">
+                <input type="hidden" name="module" value="{{ note.module }}">
+                <input type="hidden" name="filename" value="{{ note.filename }}">
+                <button type="submit" class="btn-delete">🗑️ Delete</button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <p>📂 No notes uploaded yet</p>
+          <a href="{{ url_for('faculty_upload') }}" class="btn-primary">Upload Notes</a>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Assignments Section -->
+    <div class="uploads-section">
+      <h2>📝 My Assignments ({{ uploads.assignments|length }})</h2>
+      
+      {% if uploads.assignments %}
+        <div class="uploads-grid">
+          {% for assignment in uploads.assignments %}
+          <div class="upload-card assignment-card">
+            <div class="upload-icon">📋</div>
+            <div class="upload-info">
+              <h4>{{ assignment.title }}</h4>
+              <p class="upload-description">{{ assignment.description }}</p>
+              <p class="upload-meta">
+                <span class="meta-item">📘 {{ assignment.subject }}</span>
+                {% if assignment.deadline %}
+                <span class="meta-item deadline">📅 {{ assignment.deadline }}</span>
+                {% endif %}
+              </p>
+            </div>
+            <div class="upload-actions">
+              <form method="POST" action="{{ url_for('delete_assignment') }}" style="display: inline;" onsubmit="return confirm('⚠️ Are you sure you want to delete {{ assignment.title }}?');">
+                <input type="hidden" name="subject" value="{{ assignment.subject }}">
+                <input type="hidden" name="filename" value="{{ assignment.filename }}">
+                <button type="submit" class="btn-delete">🗑️ Delete</button>
+              </form>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="empty-state">
+          <p>📂 No assignments posted yet</p>
+          <a href="{{ url_for('faculty_assignments') }}" class="btn-primary">Post Assignment</a>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-messages">
+          {% for category, message in messages %}
+            <div class="flash-message {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+  </div>
+
+  <script>
+    // Auto-hide flash messages after 5 seconds
+    setTimeout(() => {
+      const flashMessages = document.querySelectorAll('.flash-message');
+      flashMessages.forEach(msg => {
+        msg.style.animation = 'slideOut 0.5s ease forwards';
+        setTimeout(() => msg.remove(), 500);
+      });
+    }, 5000);
+  </script>
+</body>
+</html>

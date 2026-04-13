@@ -1,0 +1,43 @@
+{
+  "smita unnikrishnan": {
+    "password": "smita123",
+    "name": "Prof. Smita Unnikrishnan",
+    "department": "Computer Science",
+    "subjects": [
+      "CST 332 FOUNDATIONS OF SECURITY IN COMPUTING"
+    ],
+    "email": "smita unnikrishnan@providence.edu",
+    "registered_date": "2026-02-15 14:42:07"
+  },
+  "anuja radhakrishnan": {
+    "password": "anuja123",
+    "name": "Prof. Anuja Radhakrishnan",
+    "department": "Computer Science",
+    "subjects": [
+      "CST 306 ALGORITHM ANALYSIS AND DESIGN",
+      "CSL 332 NETWORKING LAB"
+    ],
+    "email": "anuja radhakrishnan@providence.edu",
+    "registered_date": "2026-02-16 05:24:13"
+  },
+  "saju p john": {
+    "password": "saju123",
+    "name": "Dr. Saju P John",
+    "department": "Computer Science",
+    "subjects": [
+      "CST 302 COMPILER DESIGN"
+    ],
+    "email": "saju p john@providence.edu",
+    "registered_date": "2026-02-18 01:43:17"
+  },
+  "prof. joby elsa abraham": {
+    "password": "joby1234",
+    "name": "Prof. Joby Elsa Abraham",
+    "department": "Computer Science",
+    "subjects": [
+      "CST 304 COMPUTER GRAPHICS AND IMAGE PROCESSING"
+    ],
+    "email": "prof. joby elsa abraham@providence.edu",
+    "registered_date": "2026-03-10 23:23:03"
+  }
+}
